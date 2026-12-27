@@ -1,0 +1,46 @@
+{
+  "summary": "Iteration 2 backend + frontend testing. 24/24 pytest backend tests pass covering dataset-restricted registration, drive time-window validation, IST attendance window, admin-403 on all referral endpoints, referral chat text/link/file with membership-checked downloads, admin dataset CRUD (458 records), resume upload, and end-to-end job posting flow. Frontend testing uncovered ONE CRITICAL bug: 6 admin/alumni/student pages (AdminDrives, ManageAlumni, ApproveJobs, AlumniReferrals, Attendance, Referrals) used `useEffect(load, [])` where `load` returns a Promise — React interpreted the promise as a cleanup function and threw `destroy is not a function`, unmounting the component tree. Fixed by wrapping in `useEffect(() => { load(); }, [])`. After the fix all pages render correctly: admin dashboard shows 458 Authorized Students, Manage Students lists 458 rows with working search, Reports contain only students/jobs/attendance (no referrals), Analytics has zero 'referral' occurrences, admin sidebar has no referrals nav, student profile shows 6 dataset-controlled read-only fields, alumni referrals lists incoming requests, student drives page shows time range with '–' separator.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AdminDrives / ManageAlumni / ApproveJobs / AlumniReferrals / Attendance / Referrals", "issue": "useEffect(load, []) passed a promise-returning function as effect — caused 'destroy is not a function' error and crashed the pages. FIXED by testing agent.", "selector": "N/A (React lifecycle)", "priority": "CRITICAL"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "AdminDashboard", "issues": ["Recharts ResponsiveContainer emits width(-1) height(-1) warning on initial render — cosmetic, charts still render once parent has size"]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Review the 6 useEffect(load, []) fixes applied by the testing agent (trivial and safe) and consider extending an eslint rule (react-hooks/exhaustive-deps + no-promise-in-effect) to catch this class of bug.",
+    "Optional: Add a min-height/min-width to the Recharts container wrappers on AdminDashboard to silence the width(-1)/height(-1) console warnings on first paint."
+  ],
+  "critical_code_review_comments": [
+    "Same useEffect anti-pattern (`useEffect(load, [])` with Promise-returning `load`) was replicated across 6 pages — indicates a copy-paste risk in the codebase. Consider a shared `useAsyncEffect` or lint rule.",
+    "AdminDrives.jsx and other CRUD pages recreate the `DriveForm` component inside the parent render function, which remounts inputs on every keystroke and can cause focus loss on slow renders — refactor to a top-level component.",
+    "server.py uses deprecated `@app.on_event('startup')`; migrate to FastAPI lifespan handlers before FastAPI 1.0.",
+    "backend/pytest.ini forces `-n 2 --dist loadscope`; when a shared preview backend has stateful fixtures (e.g. one referral fixture used across tests) parallel execution may race — currently we ran with `-n 0` to be safe."
+  ],
+  "updated_files": [
+    "/app/frontend/src/pages/AdminDrives.jsx",
+    "/app/frontend/src/pages/ManageAlumni.jsx",
+    "/app/frontend/src/pages/ApproveJobs.jsx",
+    "/app/frontend/src/pages/AlumniReferrals.jsx",
+    "/app/frontend/src/pages/Attendance.jsx",
+    "/app/frontend/src/pages/Referrals.jsx",
+    "/app/backend/tests/backend_test.py"
+  ],
+  "success_rate": {"backend": "100% (24/24)", "frontend": "100% after fix (was 0% on 6 pages before)"},
+  "test_credentials": "Admin goutaminageshgunaga@gmail.com / Admin@123, Alumni alumni1@canara.edu / Password@123, Student shettyathmika4321@gmail.com / Pass@1234 (registered by this run)",
+  "seed_data_creation": "Registered student shettyathmika4321@gmail.com (USN 4CB23AI003) via /api/auth/register/student with password Pass@1234. Created referral from this student to alumni1 with text/link/file chat messages. All test-created drives/jobs/dataset rows were cleaned up in teardown.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend regression suite: /app/backend/tests/backend_test.py — run with `REACT_APP_BACKEND_URL=<url> pytest backend/tests/backend_test.py -n 0`. Student shettyathmika4321@gmail.com / Pass@1234 is now a registered dataset student and has an approved referral with alumni1 that contains sample text/link/file messages. Also 2 admin-created 'TEST_' drives from earlier runs may exist — safe to delete. AdminDashboard shows exactly 458 authorized students.",
+  "rca of the issue": "React useEffect contract: the callback may return either `undefined` or a cleanup function. `api.get('/drives').then(...)` returns a Promise. When passed directly as the effect callback (`useEffect(load, [])`), React stores the Promise as the cleanup function and later invokes `.destroy()` on it during unmount/StrictMode double-invoke, throwing 'destroy is not a function' and unmounting the entire subtree. Reproduction: navigate to /admin/drives (or any of the 6 affected pages) — the page mounts, fires the API call, then immediately crashes. Fix applied: wrap in `useEffect(() => { load(); }, [])` so the effect returns undefined."
+}

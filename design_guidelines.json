@@ -1,0 +1,133 @@
+{
+  "project_name": "PLACERA (Smart Placement Management System)",
+  "theme_strategy": {
+    "concept": "The 'Elite Academy' - Modern SaaS mixed with Professional High-Contrast",
+    "theme_mode": "System default with manual toggle (Light/Dark)",
+    "primary_archetype": "Archetype 4 (Swiss & High-Contrast) for Admin and Analytics",
+    "secondary_archetype": "Archetype 1 (Organic & Earthy accents) for Student Dashboard to evoke growth and trust",
+    "vibe": "Professional, Data-Dense, Trustworthy, and Action-Oriented"
+  },
+  "typography": {
+    "headings": {
+      "family": "Outfit, sans-serif",
+      "style": "High tension, clean, professional",
+      "tracking": "tracking-tight",
+      "weights": ["font-light", "font-bold", "font-black"]
+    },
+    "body": {
+      "family": "Manrope, sans-serif",
+      "style": "Highly legible, geometric",
+      "leading": "leading-relaxed"
+    },
+    "mono": {
+      "family": "JetBrains Mono, monospace",
+      "usage": "Data points, coordinates in GPS tracking, code/skill tags"
+    },
+    "rules": {
+      "anti_default": "Never use Inter for headings.",
+      "h1_max": "text-4xl sm:text-5xl lg:text-6xl",
+      "labels": "uppercase, tracking-[0.2em], text-xs",
+      "import_instructions": "Ensure you import Outfit and Manrope from Google Fonts in index.css or public/index.html."
+    }
+  },
+  "colors": {
+    "light_mode": {
+      "background": "#F8FAFC",
+      "card": "#FFFFFF",
+      "primary": "#2563EB",
+      "primary_foreground": "#FFFFFF",
+      "accent": "#4F46E5",
+      "destructive": "#EF4444",
+      "muted": "#F1F5F9",
+      "border": "#E2E8F0"
+    },
+    "dark_mode": {
+      "background": "#0F172A",
+      "card": "#1E293B",
+      "primary": "#3B82F6",
+      "primary_foreground": "#FFFFFF",
+      "accent": "#6366F1",
+      "destructive": "#F87171",
+      "muted": "#334155",
+      "border": "#334155"
+    },
+    "contrast_rules": "Always explicitly set text color on hover. Focus states must have higher contrast.",
+    "forbidden_colors": ["#7351B7", "#1B93A4"]
+  },
+  "visual_enhancers": {
+    "surfaces": [
+      {
+        "type": "Glassmorphism",
+        "usage": "Sticky Navigations, Modals, Geofence map overlay panels",
+        "style": "backdrop-blur-xl bg-white/70 (light) or bg-slate-900/60 (dark) with 1px border-white/20"
+      },
+      {
+        "type": "Neumorphism / Tactile",
+        "usage": "Dashboard Widgets (Skill Gap, Attendance)",
+        "style": "Sharp 1px border (border-border), soft ambient shadow, flat background"
+      }
+    ],
+    "shadows": "Ambient layered shadows. Avoid harsh drop shadows.",
+    "borders": "Use subtle borders to expose grid skeletons, especially in Admin tables.",
+    "general": "DO NOT use complete transparent background in header, overlays, any surface that has content under it."
+  },
+  "grids_and_layouts": {
+    "spacing_philosophy": "Generous spacing. Use p-6, p-8, p-12 for breathing room. Internal padding on bordered cards is mandatory.",
+    "student_dashboard": "The 'Bento Grid' (Mode A) - Asymmetric, engaging. col-span-full for hero, smaller squares for quick stats.",
+    "admin_analytics": "High Density Grid (Mode B) - 3 or 4 columns, tight gap-4 or gap-6. Tables over charts when structure > shape.",
+    "f_pattern": "Top-left prioritization for the 'North Star' metric on analytics pages.",
+    "mobile": "Mobile-first grids. Max image height 80vh on mobile.",
+    "alignment": "Paragraphs, labels, inputs left-align. Do not center everything."
+  },
+  "components": {
+    "shadcn_ui": "Extensive use for functionality. Heavily customize styling to match 'Elite Academy' vibe. Do not use generic card look; go rectangular and dense.",
+    "tables": "Use for Job Boards, Student Management, and Admin approvals. High info density.",
+    "charts": "Recharts (or Shadcn Chart wrapper) for Analytics and Skill Gap analysis. Minimal chrome, clear data labels.",
+    "toast": "Sonner for notifications (e.g., Application submitted, Attendance marked).",
+    "forms": "Progressive disclosure. Use Shadcn forms. No native HTML inputs."
+  },
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "style": "Duotone or Regular weight. Consistent sizing."
+  },
+  "media": {
+    "rules": "No placeholder URLs. Use provided URLs. Max overlay opacity bg-black/50 for hero images.",
+    "hero_drives": [
+      "https://images.unsplash.com/photo-1531545514256-b1400bc00f31?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwyfHxjb2xsZWdlJTIwc3R1ZGVudHMlMjBzdHVkeWluZyUyMHRlY2h8ZW58MHx8fHwxNzg1NTIyNzM1fDA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwxfHxjb2xsZWdlJTIwc3R1ZGVudHMlMjBzdHVkeWluZyUyMHRlY2h8ZW58MHx8fHwxNzg1NTIyNzM1fDA&ixlib=rb-4.1.0&q=85"
+    ],
+    "companies_office": [
+      "https://images.unsplash.com/photo-1621831337128-35676ca30868?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDZ8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjB0ZWNoJTIwb2ZmaWNlJTIwYnVpbGRpbmd8ZW58MHx8fHwxNzg1NTIyNzM1fDA&ixlib=rb-4.1.0&q=85"
+    ],
+    "avatars": {
+      "admin": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc4NTQzNTQ4MXww&ixlib=rb-4.1.0&q=85",
+      "alumni": "https://images.unsplash.com/photo-1699899657680-421c2c2d5064?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc4NTQzNTQ4MXww&ixlib=rb-4.1.0&q=85",
+      "student_1": "https://images.unsplash.com/photo-1625241152315-4a698f74ceb7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwcG9ydHJhaXQlMjBzbWlsaW5nfGVufDB8fHx8MTc4NTUyMjc0OXww&ixlib=rb-4.1.0&q=85",
+      "student_2": "https://images.unsplash.com/photo-1749700332031-cf99864959ea?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwzfHxzdHVkZW50JTIwcG9ydHJhaXQlMjBzbWlsaW5nfGVufDB8fHx8MTc4NTUyMjc0OXww&ixlib=rb-4.1.0&q=85",
+      "student_3": "https://images.unsplash.com/photo-1662850886700-4ec19bd30d11?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwyfHxzdHVkZW50JTIwcG9ydHJhaXQlMjBzbWlsaW5nfGVufDB8fHx8MTc4NTUyMjc0OXww&ixlib=rb-4.1.0&q=85"
+    }
+  },
+  "accessibility": {
+    "contrast": "Minimum 4.5:1 for normal text. Use APCA guidelines.",
+    "testing": "All interactive and key informational elements MUST include a data-testid attribute in kebab-case. Example: data-testid='job-apply-button'.",
+    "motion": "Respect prefers-reduced-motion. Do not use universal transitions (e.g., transition: all)."
+  },
+  "universal_guidelines_for_main_agent": [
+    "Do not converge toward generic, centered layouts. Use grid logic and align text left for readability unless center alignment specifically improves visual hierarchy.",
+    "Ensure depth using layered z-index elements and glass-morphism effects.",
+    "Do not add .App { text-align: center; } in the CSS file.",
+    "Always use modern button styles (pill-shaped or sharp with interaction animations).",
+    "Never use Emoji characters like 🤖🧠 for icons. Use Phosphor Icons.",
+    "Add micro-animations for every interaction (hover states, focus rings, etc.).",
+    "Use 2-3x more spacing than typical for premium feel.",
+    "Ensure headers are not fully transparent over hero images. Use a backdrop blur.",
+    "Implement the UI using .js (not .tsx) files as specified in the environment.",
+    "Avoid Shadcn 'Card' wrappers if they force unwanted padding/borders; use custom div structure when needed to achieve the High-Density Data or Bento layout."
+  ],
+  "specific_page_instructions": {
+    "student_dashboard": "Use progressive disclosure. Show quick skill gaps and upcoming drives. Use Bento grid.",
+    "job_board": "F-pattern layout. Top left filters, main content right/bottom. Tables for dense job listings.",
+    "geofence_attendance": "Integrate MapBox or Leaflet in a prominent container with a 'Glassmorphism' floating panel for the 'Mark Attendance' button and coordinate data.",
+    "analytics_admin": "KPI row at the top (F-pattern), followed by dense tables and Recharts for student placement rates and skill gap analysis. Zero fluff."
+  }
+}
